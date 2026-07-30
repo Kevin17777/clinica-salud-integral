@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useLayoutEffect } from 'react';
 import { ClinicProvider } from './context/ClinicContext';
@@ -20,11 +21,31 @@ const ScrollToTop = () => {
 };
 
 function App() {
+  const [showBadge, setShowBadge] = useState(true);
   return (
     <BrowserRouter>
       <ScrollToTop />
       <ClinicProvider>
         <div className="min-h-screen bg-white flex flex-col">
+          <div className="fixed top-20 left-4 z-50 flex items-start gap-2">
+            {showBadge && (
+              <a
+                href="https://artifactss-9895c.web.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md bg-green-700/90 px-4 py-2 text-sm font-bold text-white shadow-lg backdrop-blur-sm hover:bg-green-700 transition-colors no-underline"
+              >
+                Versión demo / En venta
+              </a>
+            )}
+            <button
+              onClick={() => setShowBadge(!showBadge)}
+              className="rounded-md bg-black/50 px-2 py-2 text-white shadow-lg backdrop-blur-sm hover:bg-black/70 transition-colors text-sm leading-none"
+              aria-label={showBadge ? "Ocultar badge" : "Mostrar badge"}
+            >
+              {showBadge ? "✕" : "👁"}
+            </button>
+          </div>
           <Routes>
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={
